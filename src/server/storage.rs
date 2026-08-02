@@ -11,14 +11,12 @@ use serde::{Deserialize, Serialize};
 pub const SMALL_STORAGE_SIZE: usize = 1_000;
 pub const FULL_STORAGE_SIZE: usize = 10_000;
 
-/// Small context (1000) registers per type
 pub type ModbusStorageSmall =
     ModbusStorage<SMALL_STORAGE_SIZE, SMALL_STORAGE_SIZE, SMALL_STORAGE_SIZE, SMALL_STORAGE_SIZE>;
-/// Full context (10000) registers per type
+
 pub type ModbusStorageFull =
     ModbusStorage<FULL_STORAGE_SIZE, FULL_STORAGE_SIZE, FULL_STORAGE_SIZE, FULL_STORAGE_SIZE>;
 
-/// Contains standard Modbus register contexts
 #[allow(clippy::module_name_repetitions)]
 #[derive(Debug)]
 #[cfg_attr(feature = "with_serde", derive(Deserialize, Serialize))]
@@ -256,23 +254,11 @@ impl<const C: usize, const D: usize, const I: usize, const H: usize> Default
     for ModbusStorage<C, D, I, H>
 {
     #[inline]
-    fn default() -> Self {
-        Self::new()
-    }
+    fn default() -> Self { panic!("STUB: not implemented") }
 }
 
 impl<const C: usize, const D: usize, const I: usize, const H: usize> ModbusStorage<C, D, I, H> {
-    /// Define a custom-sized context
-    ///
-    /// The generic constants order is: coils, discretes, inputs, holdings
-    ///
-    /// E.g. let us define a context for 128 coils, 16 discretes, 0 inputs and 100 holdings:
-    ///
-    /// ```
-    /// use rmodbus::server::storage::ModbusStorage;
-    ///
-    /// let context = ModbusStorage::<128, 16, 0, 100>::new();
-    /// ```
+    
     #[inline]
     pub const fn new() -> Self {
         Self {
@@ -283,36 +269,15 @@ impl<const C: usize, const D: usize, const I: usize, const H: usize> ModbusStora
         }
     }
 
-    pub fn clear_all(&mut self) {
-        self.clear_coils();
-        self.clear_discretes();
-        self.clear_inputs();
-        self.clear_holdings();
-    }
+    pub fn clear_all(&mut self) { panic!("STUB: not implemented") }
 
-    pub fn clear_coils(&mut self) {
-        for i in 0..C {
-            self.coils[i] = false;
-        }
-    }
+    pub fn clear_coils(&mut self) { panic!("STUB: not implemented") }
 
-    pub fn clear_discretes(&mut self) {
-        for i in 0..D {
-            self.discretes[i] = false;
-        }
-    }
+    pub fn clear_discretes(&mut self) { panic!("STUB: not implemented") }
 
-    pub fn clear_inputs(&mut self) {
-        for i in 0..I {
-            self.inputs[i] = 0;
-        }
-    }
+    pub fn clear_inputs(&mut self) { panic!("STUB: not implemented") }
 
-    pub fn clear_holdings(&mut self) {
-        for i in 0..H {
-            self.holdings[i] = 0;
-        }
-    }
+    pub fn clear_holdings(&mut self) { panic!("STUB: not implemented") }
 }
 
 #[allow(clippy::cast_possible_truncation, clippy::cast_lossless)]
@@ -324,215 +289,135 @@ impl<const C: usize, const D: usize, const I: usize, const H: usize> ModbusConte
         reg: u16,
         count: u16,
         result: &mut V,
-    ) -> Result<(), ErrorKind> {
-        get_regs_as_u8!(self.inputs, reg, count, result, I)
-    }
+    ) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
 
     fn get_holdings_as_u8<V: VectorTrait<u8>>(
         &self,
         reg: u16,
         count: u16,
         result: &mut V,
-    ) -> Result<(), ErrorKind> {
-        get_regs_as_u8!(self.holdings, reg, count, result, H)
-    }
+    ) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
 
-    fn set_inputs_from_u8(&mut self, reg: u16, values: &[u8]) -> Result<(), ErrorKind> {
-        set_regs_from_u8!(self.inputs, reg, values, I)
-    }
+    fn set_inputs_from_u8(&mut self, reg: u16, values: &[u8]) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
 
-    fn set_holdings_from_u8(&mut self, reg: u16, values: &[u8]) -> Result<(), ErrorKind> {
-        set_regs_from_u8!(self.holdings, reg, values, H)
-    }
+    fn set_holdings_from_u8(&mut self, reg: u16, values: &[u8]) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
 
     fn get_coils_as_u8<V: VectorTrait<u8>>(
         &self,
         reg: u16,
         count: u16,
         result: &mut V,
-    ) -> Result<(), ErrorKind> {
-        get_bools_as_u8!(self.coils, reg, count, result, C)
-    }
+    ) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
 
     fn get_coils_as_u8_bytes<V: VectorTrait<u8>>(
         &self,
         reg: u16,
         count: u16,
         result: &mut V,
-    ) -> Result<(), ErrorKind> {
-        get_bools_as_u8_bytes!(self.coils, reg, count, result, C)
-    }
+    ) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
 
     fn get_discretes_as_u8<V: VectorTrait<u8>>(
         &self,
         reg: u16,
         count: u16,
         result: &mut V,
-    ) -> Result<(), ErrorKind> {
-        get_bools_as_u8!(self.discretes, reg, count, result, D)
-    }
+    ) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
 
     fn get_discretes_as_u8_bytes<V: VectorTrait<u8>>(
         &self,
         reg: u16,
         count: u16,
         result: &mut V,
-    ) -> Result<(), ErrorKind> {
-        get_bools_as_u8_bytes!(self.discretes, reg, count, result, D)
-    }
+    ) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
 
-    fn set_coils_from_u8(&mut self, reg: u16, count: u16, values: &[u8]) -> Result<(), ErrorKind> {
-        set_bools_from_u8!(self.coils, reg, count, values, C)
-    }
+    fn set_coils_from_u8(&mut self, reg: u16, count: u16, values: &[u8]) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
 
-    fn set_coils_from_u8_bytes(&mut self, reg: u16, values: &[u8]) -> Result<(), ErrorKind> {
-        set_bulk_bools_from_u8!(self.coils, reg, values, C)
-    }
+    fn set_coils_from_u8_bytes(&mut self, reg: u16, values: &[u8]) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
 
-    fn set_discretes_from_u8_bytes(&mut self, reg: u16, values: &[u8]) -> Result<(), ErrorKind> {
-        set_bulk_bools_from_u8!(self.discretes, reg, values, D)
-    }
+    fn set_discretes_from_u8_bytes(&mut self, reg: u16, values: &[u8]) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
 
     fn set_discretes_from_u8(
         &mut self,
         reg: u16,
         count: u16,
         values: &[u8],
-    ) -> Result<(), ErrorKind> {
-        set_bools_from_u8!(self.discretes, reg, count, values, D)
-    }
+    ) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
 
     fn get_coils_bulk<V: VectorTrait<bool>>(
         &self,
         reg: u16,
         count: u16,
         result: &mut V,
-    ) -> Result<(), ErrorKind> {
-        get_bulk!(self.coils, reg, count, result, C)
-    }
+    ) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
 
     fn get_discretes_bulk<V: VectorTrait<bool>>(
         &self,
         reg: u16,
         count: u16,
         result: &mut V,
-    ) -> Result<(), ErrorKind> {
-        get_bulk!(self.discretes, reg, count, result, D)
-    }
+    ) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
 
     fn get_inputs_bulk<V: VectorTrait<u16>>(
         &self,
         reg: u16,
         count: u16,
         result: &mut V,
-    ) -> Result<(), ErrorKind> {
-        get_bulk!(self.inputs, reg, count, result, I)
-    }
+    ) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
 
     fn get_holdings_bulk<V: VectorTrait<u16>>(
         &self,
         reg: u16,
         count: u16,
         result: &mut V,
-    ) -> Result<(), ErrorKind> {
-        get_bulk!(self.holdings, reg, count, result, H)
-    }
+    ) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
 
-    fn set_coils_bulk(&mut self, reg: u16, values: &[bool]) -> Result<(), ErrorKind> {
-        set_bulk!(self.coils, reg, values, C)
-    }
+    fn set_coils_bulk(&mut self, reg: u16, values: &[bool]) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
 
-    fn set_discretes_bulk(&mut self, reg: u16, values: &[bool]) -> Result<(), ErrorKind> {
-        set_bulk!(self.discretes, reg, values, D)
-    }
+    fn set_discretes_bulk(&mut self, reg: u16, values: &[bool]) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
 
-    fn set_inputs_bulk(&mut self, reg: u16, values: &[u16]) -> Result<(), ErrorKind> {
-        set_bulk!(self.inputs, reg, values, I)
-    }
+    fn set_inputs_bulk(&mut self, reg: u16, values: &[u16]) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
 
-    fn set_holdings_bulk(&mut self, reg: u16, values: &[u16]) -> Result<(), ErrorKind> {
-        set_bulk!(self.holdings, reg, values, H)
-    }
+    fn set_holdings_bulk(&mut self, reg: u16, values: &[u16]) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
 
-    fn get_coil(&self, reg: u16) -> Result<bool, ErrorKind> {
-        get!(self.coils, reg, C)
-    }
+    fn get_coil(&self, reg: u16) -> Result<bool, ErrorKind> { panic!("STUB: not implemented") }
 
-    fn get_discrete(&self, reg: u16) -> Result<bool, ErrorKind> {
-        get!(self.discretes, reg, D)
-    }
+    fn get_discrete(&self, reg: u16) -> Result<bool, ErrorKind> { panic!("STUB: not implemented") }
 
-    fn get_input(&self, reg: u16) -> Result<u16, ErrorKind> {
-        get!(self.inputs, reg, I)
-    }
+    fn get_input(&self, reg: u16) -> Result<u16, ErrorKind> { panic!("STUB: not implemented") }
 
-    fn get_holding(&self, reg: u16) -> Result<u16, ErrorKind> {
-        get!(self.holdings, reg, H)
-    }
+    fn get_holding(&self, reg: u16) -> Result<u16, ErrorKind> { panic!("STUB: not implemented") }
 
-    fn set_coil(&mut self, reg: u16, value: bool) -> Result<(), ErrorKind> {
-        set!(self.coils, reg, value, C)
-    }
+    fn set_coil(&mut self, reg: u16, value: bool) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
 
-    fn set_discrete(&mut self, reg: u16, value: bool) -> Result<(), ErrorKind> {
-        set!(self.discretes, reg, value, D)
-    }
+    fn set_discrete(&mut self, reg: u16, value: bool) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
 
-    fn set_input(&mut self, reg: u16, value: u16) -> Result<(), ErrorKind> {
-        set!(self.inputs, reg, value, I)
-    }
+    fn set_input(&mut self, reg: u16, value: u16) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
 
-    fn set_holding(&mut self, reg: u16, value: u16) -> Result<(), ErrorKind> {
-        set!(self.holdings, reg, value, H)
-    }
+    fn set_holding(&mut self, reg: u16, value: u16) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
 
-    fn get_inputs_as_u32(&self, reg: u16) -> Result<u32, ErrorKind> {
-        get_u32!(self.inputs, reg, I)
-    }
+    fn get_inputs_as_u32(&self, reg: u16) -> Result<u32, ErrorKind> { panic!("STUB: not implemented") }
 
-    fn get_holdings_as_u32(&self, reg: u16) -> Result<u32, ErrorKind> {
-        get_u32!(self.holdings, reg, H)
-    }
+    fn get_holdings_as_u32(&self, reg: u16) -> Result<u32, ErrorKind> { panic!("STUB: not implemented") }
 
-    fn set_inputs_from_u32(&mut self, reg: u16, value: u32) -> Result<(), ErrorKind> {
-        set_u32!(self.inputs, reg, value, I)
-    }
+    fn set_inputs_from_u32(&mut self, reg: u16, value: u32) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
 
-    fn set_holdings_from_u32(&mut self, reg: u16, value: u32) -> Result<(), ErrorKind> {
-        set_u32!(self.holdings, reg, value, H)
-    }
+    fn set_holdings_from_u32(&mut self, reg: u16, value: u32) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
 
-    fn get_inputs_as_u64(&self, reg: u16) -> Result<u64, ErrorKind> {
-        get_u64!(self.inputs, reg, I)
-    }
+    fn get_inputs_as_u64(&self, reg: u16) -> Result<u64, ErrorKind> { panic!("STUB: not implemented") }
 
-    fn get_holdings_as_u64(&self, reg: u16) -> Result<u64, ErrorKind> {
-        get_u64!(self.holdings, reg, H)
-    }
+    fn get_holdings_as_u64(&self, reg: u16) -> Result<u64, ErrorKind> { panic!("STUB: not implemented") }
 
-    fn set_inputs_from_u64(&mut self, reg: u16, value: u64) -> Result<(), ErrorKind> {
-        set_u64!(self.inputs, reg, value, I)
-    }
+    fn set_inputs_from_u64(&mut self, reg: u16, value: u64) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
 
-    fn set_holdings_from_u64(&mut self, reg: u16, value: u64) -> Result<(), ErrorKind> {
-        set_u64!(self.holdings, reg, value, H)
-    }
+    fn set_holdings_from_u64(&mut self, reg: u16, value: u64) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
 
-    fn get_inputs_as_f32(&self, reg: u16) -> Result<f32, ErrorKind> {
-        Ok(Ieee754::from_bits(self.get_inputs_as_u32(reg)?))
-    }
+    fn get_inputs_as_f32(&self, reg: u16) -> Result<f32, ErrorKind> { panic!("STUB: not implemented") }
 
-    fn get_holdings_as_f32(&self, reg: u16) -> Result<f32, ErrorKind> {
-        Ok(Ieee754::from_bits(self.get_holdings_as_u32(reg)?))
-    }
+    fn get_holdings_as_f32(&self, reg: u16) -> Result<f32, ErrorKind> { panic!("STUB: not implemented") }
 
     #[inline]
-    fn set_inputs_from_f32(&mut self, reg: u16, value: f32) -> Result<(), ErrorKind> {
-        self.set_inputs_from_u32(reg, value.bits())
-    }
+    fn set_inputs_from_f32(&mut self, reg: u16, value: f32) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
 
     #[inline]
-    fn set_holdings_from_f32(&mut self, reg: u16, value: f32) -> Result<(), ErrorKind> {
-        self.set_holdings_from_u32(reg, value.bits())
-    }
+    fn set_holdings_from_f32(&mut self, reg: u16, value: f32) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
 }

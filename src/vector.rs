@@ -24,52 +24,24 @@ use std::vec::Vec;
 #[cfg(any(feature = "alloc", feature = "std"))]
 impl<T: Copy> VectorTrait<T> for Vec<T> {
     #[inline]
-    fn push(&mut self, value: T) -> Result<(), ErrorKind> {
-        Vec::push(self, value);
-        Ok(())
-    }
+    fn push(&mut self, value: T) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
     #[inline]
-    fn extend(&mut self, values: &[T]) -> Result<(), ErrorKind> {
-        Vec::extend_from_slice(self, values);
-        Ok(())
-    }
+    fn extend(&mut self, values: &[T]) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
     #[inline]
-    fn len(&self) -> usize {
-        Vec::len(self)
-    }
+    fn len(&self) -> usize { panic!("STUB: not implemented") }
     #[inline]
-    fn is_empty(&self) -> bool {
-        Vec::is_empty(self)
-    }
+    fn is_empty(&self) -> bool { panic!("STUB: not implemented") }
     #[inline]
-    fn clear(&mut self) {
-        Vec::clear(self);
-    }
-    fn cut_end(&mut self, len_to_cut: usize, value: T) {
-        let len = self.len();
-        if len_to_cut >= len {
-            self.clear();
-        } else {
-            self.resize(len - len_to_cut, value);
-        }
-    }
+    fn clear(&mut self) { panic!("STUB: not implemented") }
+    fn cut_end(&mut self, len_to_cut: usize, value: T) { panic!("STUB: not implemented") }
     #[inline]
-    fn as_slice(&self) -> &[T] {
-        Vec::as_slice(self)
-    }
+    fn as_slice(&self) -> &[T] { panic!("STUB: not implemented") }
     #[inline]
-    fn as_mut_slice(&mut self) -> &mut [T] {
-        Vec::as_mut_slice(self)
-    }
+    fn as_mut_slice(&mut self) -> &mut [T] { panic!("STUB: not implemented") }
     #[inline]
-    fn resize(&mut self, new_len: usize, value: T) -> Result<(), ErrorKind> {
-        Vec::resize(self, new_len, value);
-        Ok(())
-    }
+    fn resize(&mut self, new_len: usize, value: T) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
     #[inline]
-    fn replace(&mut self, index: usize, value: T) {
-        self[index] = value;
-    }
+    fn replace(&mut self, index: usize, value: T) { panic!("STUB: not implemented") }
 }
 
 #[cfg(any(feature = "fixedvec", test))]
@@ -78,50 +50,24 @@ use fixedvec::FixedVec;
 #[cfg(any(feature = "fixedvec", test))]
 impl<T: Copy> VectorTrait<T> for FixedVec<'_, T> {
     #[inline]
-    fn push(&mut self, value: T) -> Result<(), ErrorKind> {
-        FixedVec::push(self, value).map_err(|_| ErrorKind::OOB)
-    }
+    fn push(&mut self, value: T) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
     #[inline]
-    fn extend(&mut self, values: &[T]) -> Result<(), ErrorKind> {
-        FixedVec::push_all(self, values).map_err(|_| ErrorKind::OOB)
-    }
+    fn extend(&mut self, values: &[T]) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
     #[inline]
-    fn len(&self) -> usize {
-        FixedVec::len(self)
-    }
+    fn len(&self) -> usize { panic!("STUB: not implemented") }
     #[inline]
-    fn is_empty(&self) -> bool {
-        FixedVec::is_empty(self)
-    }
+    fn is_empty(&self) -> bool { panic!("STUB: not implemented") }
     #[inline]
-    fn clear(&mut self) {
-        FixedVec::clear(self);
-    }
-    fn cut_end(&mut self, len_to_cut: usize, value: T) {
-        let len = self.len();
-        if len_to_cut >= len {
-            self.clear();
-        } else {
-            self.resize(len - len_to_cut, value);
-        }
-    }
+    fn clear(&mut self) { panic!("STUB: not implemented") }
+    fn cut_end(&mut self, len_to_cut: usize, value: T) { panic!("STUB: not implemented") }
     #[inline]
-    fn as_slice(&self) -> &[T] {
-        FixedVec::as_slice(self)
-    }
+    fn as_slice(&self) -> &[T] { panic!("STUB: not implemented") }
     #[inline]
-    fn as_mut_slice(&mut self) -> &mut [T] {
-        FixedVec::as_mut_slice(self)
-    }
+    fn as_mut_slice(&mut self) -> &mut [T] { panic!("STUB: not implemented") }
     #[inline]
-    fn resize(&mut self, new_len: usize, value: T) -> Result<(), ErrorKind> {
-        FixedVec::resize(self, new_len, value);
-        Ok(())
-    }
+    fn resize(&mut self, new_len: usize, value: T) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
     #[inline]
-    fn replace(&mut self, index: usize, value: T) {
-        self[index] = value;
-    }
+    fn replace(&mut self, index: usize, value: T) { panic!("STUB: not implemented") }
 }
 
 #[cfg(feature = "heapless")]
@@ -130,47 +76,22 @@ use heapless::Vec as HeaplessVec;
 #[cfg(feature = "heapless")]
 impl<T: Copy, const N: usize> VectorTrait<T> for HeaplessVec<T, N> {
     #[inline]
-    fn push(&mut self, value: T) -> Result<(), ErrorKind> {
-        HeaplessVec::push(self, value).map_err(|_| ErrorKind::OOB)
-    }
+    fn push(&mut self, value: T) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
     #[inline]
-    fn extend(&mut self, values: &[T]) -> Result<(), ErrorKind> {
-        self.extend_from_slice(values).map_err(|_| ErrorKind::OOB)
-    }
+    fn extend(&mut self, values: &[T]) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
     #[inline]
-    fn len(&self) -> usize {
-        <[T]>::len(self)
-    }
+    fn len(&self) -> usize { panic!("STUB: not implemented") }
     #[inline]
-    fn is_empty(&self) -> bool {
-        HeaplessVec::is_empty(self)
-    }
+    fn is_empty(&self) -> bool { panic!("STUB: not implemented") }
     #[inline]
-    fn clear(&mut self) {
-        HeaplessVec::clear(self);
-    }
-    fn cut_end(&mut self, len_to_cut: usize, value: T) {
-        let len = self.len();
-        if len_to_cut >= len {
-            self.clear();
-        } else {
-            self.resize(len - len_to_cut, value).unwrap();
-        }
-    }
+    fn clear(&mut self) { panic!("STUB: not implemented") }
+    fn cut_end(&mut self, len_to_cut: usize, value: T) { panic!("STUB: not implemented") }
     #[inline]
-    fn as_slice(&self) -> &[T] {
-        HeaplessVec::as_slice(self)
-    }
+    fn as_slice(&self) -> &[T] { panic!("STUB: not implemented") }
     #[inline]
-    fn as_mut_slice(&mut self) -> &mut [T] {
-        HeaplessVec::as_mut_slice(self)
-    }
+    fn as_mut_slice(&mut self) -> &mut [T] { panic!("STUB: not implemented") }
     #[inline]
-    fn resize(&mut self, new_len: usize, value: T) -> Result<(), ErrorKind> {
-        HeaplessVec::resize(self, new_len, value).map_err(|_| ErrorKind::OOB)
-    }
+    fn resize(&mut self, new_len: usize, value: T) -> Result<(), ErrorKind> { panic!("STUB: not implemented") }
     #[inline]
-    fn replace(&mut self, index: usize, value: T) {
-        self[index] = value;
-    }
+    fn replace(&mut self, index: usize, value: T) { panic!("STUB: not implemented") }
 }
